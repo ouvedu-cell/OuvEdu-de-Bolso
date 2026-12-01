@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073b83">
+<title>MEG OSET — Conectando Escola e Ouvidoria | OuvEdu</title>
+<style>
+:root{--navy:#062c5c;--navy2:#073b83;--blue:#087fc1;--cyan:#00a7b5;--gold:#ffbd20;--pink:#e52d91;--purple:#773ab4;--bg:#f2f8fd;--ink:#19385e;--line:#dce8f2;--muted:#607991}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:radial-gradient(circle at 0 0,#e0f1ff 0,transparent 28%),radial-gradient(circle at 100% 100%,#e8e0fa 0,transparent 30%),var(--bg)}
+header{background:linear-gradient(120deg,#031c40,#06458c 70%,#0879c9);color:white;border-bottom:5px solid var(--cyan);padding:16px 20px}
+.top{max-width:1100px;margin:auto;display:flex;align-items:center;gap:15px}.logo{width:64px;height:64px;object-fit:contain;background:white;border-radius:14px;padding:3px}.brand h1{font-size:22px;margin:0}.brand p{margin:5px 0 0;color:#dcecff;font-size:13px}
+main{max-width:1100px;margin:22px auto;padding:0 16px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px}
+.sidebar,.panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #153d6810}
+.sidebar{padding:16px;height:max-content;position:sticky;top:15px}.sidebar h2{font-size:14px;color:var(--navy);margin:4px 8px 12px}
+.navbtn{width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:11px 12px;border-radius:10px;margin:2px 0;font-size:13px;cursor:pointer}
+.navbtn:hover,.navbtn.active{background:#eaf5ff;color:var(--navy);font-weight:bold}.navbtn .done{color:#16834a;float:right}
+.panel{padding:28px;min-height:650px}.eyebrow{display:inline-block;padding:6px 11px;border-radius:30px;background:#eee7fa;color:var(--purple);font-size:11px;font-weight:bold;letter-spacing:.3px}
+h2{color:var(--navy);font-size:25px;line-height:1.25;margin:12px 0}.lead{line-height:1.75;color:#496783}.cover{border-radius:16px;padding:30px;background:linear-gradient(130deg,#052b60,#087fc1);color:white;position:relative;overflow:hidden;margin-bottom:20px}.cover:after{content:"";position:absolute;width:240px;height:240px;border:35px solid #ffffff18;border-radius:50%;right:-65px;top:-85px}.cover h2{color:white;font-size:30px;max-width:650px}.cover p{color:#e1f2ff;line-height:1.7;max-width:690px}.pill{display:inline-block;border:1px solid #ffffff60;border-radius:30px;padding:7px 12px;font-size:11px;color:white}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:20px 0}.tile{border:1px solid var(--line);border-radius:14px;padding:17px;background:#fbfdff}.tile strong{display:block;color:var(--navy);margin-bottom:7px}.tile p{font-size:13px;line-height:1.55;color:var(--muted);margin:0}
+.progress-wrap{height:8px;background:#e8eef4;border-radius:20px;overflow:hidden;margin:14px 0 6px}.progress{height:100%;background:linear-gradient(90deg,var(--pink),var(--gold),var(--cyan),var(--purple));width:0}
+.meta{font-size:12px;color:var(--muted)}.field{margin:18px 0}.fieldhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}.field label{font-weight:bold;color:var(--navy);font-size:14px}.help{border:0;border-radius:50%;width:27px;height:27px;background:#e8f4ff;color:var(--blue);font-weight:bold;cursor:pointer}.helpbox{display:none;background:#f0f8ff;border-left:4px solid var(--cyan);padding:12px 14px;border-radius:9px;font-size:13px;line-height:1.6;margin:7px 0}.helpbox.open{display:block}
+textarea,input[type=text]{width:100%;border:1px solid #cbdbea;border-radius:10px;padding:12px;font:14px Arial;color:var(--ink);background:#fcfeff;resize:vertical;min-height:82px}input[type=text]{min-height:44px}textarea:focus,input:focus{outline:3px solid #087fc122;border-color:var(--blue)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+button.primary,button.secondary,button.ghost{border:0;border-radius:10px;padding:12px 17px;font-weight:bold;cursor:pointer}.primary{background:var(--navy2);color:white}.secondary{background:var(--cyan);color:white}.ghost{background:#edf4fa;color:var(--navy)}button:disabled{opacity:.4;cursor:not-allowed}
+.scenario{padding:16px 18px;background:#f0f8ff;border:1px solid #cfe5f6;border-left:5px solid var(--blue);border-radius:12px;margin:18px 0}.scenario strong{display:block;color:var(--navy);font-size:14px;margin-bottom:8px}.scenario p{margin:0;line-height:1.65}.notice{padding:13px 15px;background:#fff8e5;border-left:4px solid var(--gold);border-radius:9px;line-height:1.6;font-size:13px;margin:16px 0}.feedback{display:none;padding:13px 15px;border-radius:9px;margin-top:12px;font-size:13px;line-height:1.6}.feedback.show{display:block}.feedback.bad{background:#fff1f0;border-left:4px solid #d9534f}.feedback.good{background:#edf9f1;border-left:4px solid #26965b}
+.option{display:block;border:1px solid var(--line);padding:13px;border-radius:10px;margin:9px 0;cursor:pointer;line-height:1.5}.option input{margin-right:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:800px){main{grid-template-columns:1fr}.sidebar{position:static}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:20px}.cards{grid-template-columns:1fr}.cover h2{font-size:24px}}
+@media(max-width:480px){.top{align-items:flex-start}.logo{width:52px;height:52px}.brand h1{font-size:18px}.sidebar nav{grid-template-columns:1fr 1fr}.panel{padding:16px}}
+
+@media print{
+ @page{size:A4;margin:16mm}
+ body{background:#fff!important;color:#172b45!important;font-size:10.5pt}
+ body>header,body>main,body>footer{display:none!important}
+ #printReport{display:block!important}
+ .print-report{display:block!important}
+ .report-header{border-bottom:3px solid #0b3d78;padding-bottom:12px;margin-bottom:20px}
+ .report-header h1{font-size:20pt;color:#0b3d78;margin:0 0 6px}
+ .report-header p{margin:3px 0;color:#42566f}
+ .report-date{font-size:9pt}
+ .report-section{break-inside:auto;margin:0 0 22px}
+ .report-section>h2{font-size:15pt;color:#0b3d78;border-bottom:1px solid #b8cde0;padding-bottom:5px;margin:22px 0 8px;break-after:avoid}
+ .report-subtitle{font-size:9.5pt;color:#53677e;margin:4px 0 12px}
+ .report-field{margin:0 0 12px;break-inside:avoid}
+ .report-field h4{font-size:10pt;color:#173c69;margin:0 0 4px}
+ .report-field p{font-size:10pt;line-height:1.45;margin:0;padding:7px 9px;border:1px solid #d7e1eb;border-radius:4px;min-height:18px;white-space:normal}
+ .blank{color:#7a8794;font-style:italic}
+ .report-footer{border-top:1px solid #b8cde0;padding-top:8px;margin-top:24px;font-size:8.5pt;color:#53677e}
+}
+@media screen{#printReport{display:none}}
+
+</style>
+</head>
+<body>
+<header><div class="top">
+<img class="logo" src="../assets/icons/ouvEdu-192.png" alt="OuvEdu">
+<div class="brand"><h1>MEG OSET — Conectando Escola e Ouvidoria</h1><p>Formação interativa • OuvEdu de Bolso • SEDUC-MT</p></div>
+</div></header>
+<main>
+<aside class="sidebar">
+<h2>SEU PERCURSO</h2>
+<nav id="nav"></nav>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+<div class="meta" id="progressText">Progresso salvo neste dispositivo</div>
+<div class="actions"><button class="ghost" onclick="go('home')">⌂ Início do OuvEdu</button></div>
+</aside>
+<section class="panel" id="view" aria-live="polite"></section>
+</main>
+<footer>OuvEdu de Bolso • MEG OSET — Conectando Escola e Ouvidoria • Seus registros permanecem neste dispositivo.</footer>
+<script>
+const THEMES = [
+"Pedido de auxiliar de turma sem retorno","Reuniões fora do prazo ou sem divulgação",
+"Estudantes infrequentes ou infratores","Atendimento demorado ou sem urbanidade",
+"Conflitos entre colegas de trabalho","Ausência de prestação de contas",
+"Baixa qualidade na execução das aulas","Falta de insumos para o trabalho",
+"Falta de material didático, uniforme ou merenda","Atrasos e uso incorreto do uniforme",
+"Falhas na infraestrutura escolar","Problemas de salário, contrato ou afastamento"
+];
+const SCENARIOS = [
+"Pais fazem pedido de auxiliar de turma, mas o processo nunca tem retorno.",
+"Pais reclamam que as reuniões da escola nunca acontecem no prazo estabelecido ou não são divulgadas apropriadamente.",
+"Pais relatam que a escola tem dificuldade em gerir os casos de estudantes infrequentes ou infratores, não avisam os pais e não acionam a ficha FICAI.",
+"Pais alegam atendimento demorado, com falta de urbanidade.",
+"O comportamento do colega de trabalho é conflituoso e causa embates.",
+"Pais alegam ausência de prestação de contas.",
+"Pais alegam baixa qualidade na execução das aulas.",
+"Profissionais alegam falta de insumos para a realização do trabalho.",
+"Estudantes alegam falta de material didático, uniforme ou merenda.",
+"Estudantes chegam fora do horário ou sem o uso correto dos uniformes e são impedidos de entrar na escola.",
+"Há falhas na infraestrutura escolar, como problemas no funcionamento do ar-condicionado e do bebedouro, na limpeza dos banheiros e na dedetização da escola.",
+"Servidor aponta problema no salário, contrato ou pedidos de afastamento."
+];
+const F1=[
+["O que nós queremos para nossa escola?","Descreva a escola que desejamos ter.","Apresente características concretas da escola desejada. Evite listar apenas problemas ou escrever somente “uma escola melhor”. Pense na convivência, aprendizagem, acolhimento, organização e qualidade dos serviços."],
+["Como nós queremos?","Diga como faremos isso acontecer.","Explique como a escola deve funcionar e quais práticas ou caminhos podem tornar a visão realidade. Não repita apenas o desejo do campo anterior."],
+["Por que nós queremos?","Diga os benefícios que essa escola trará.","Indique quem será beneficiado e de que maneira: estudantes, famílias, servidores ou comunidade. Relacione a mudança a resultados positivos."],
+["O que tem atrapalhado essa escola acontecer como queremos?","Liste os problemas que ocorrem no dia a dia.","Registre situações observáveis que dificultam a escola desejada. Prefira fatos ou exemplos da rotina, em vez de julgamentos sobre pessoas."],
+["O que tem causado esses problemas?","Reflita sobre o que pode estar dando margem à ocorrência dos problemas.","Aponte fatores que contribuem para os problemas: falhas de comunicação, ausência de rotina, falta de clareza de atribuições ou outros fatores sustentados pela realidade."],
+["O que tem causado esses fatores?","Aprofunde a reflexão para buscar a raiz dos problemas.","Vá além da primeira explicação. Pergunte por que os fatores identificados acontecem e registre causas mais profundas, sem simplesmente repetir o campo anterior."],
+["Como podemos atuar?","Diga o que pode ser feito para enfrentar os problemas e suas causas.","Proponha ações concretas e relacionadas aos problemas identificados. Indique medidas que a escola possa iniciar, organizar ou acompanhar."]
+];
+const F2=[
+["Problema","Descreva a situação apresentada no tema.","Identifique o problema central do tema, sem substituir por uma solução."],
+["Resultado desejado","Explique qual situação deverá existir após a atuação.","Descreva o resultado esperado de forma verificável e ligado ao problema."],
+["Ator responsável","Indique os responsáveis apontados no material.","Considere os setores/funções indicados para o tema. Não atribua a responsabilidade a pessoas sem relação com o processo."],
+["Ações a executar","Descreva as verificações, registros, providências e comunicação.","Organize ações alinhadas ao procedimento do tema: verificar evidências, elaborar resumo dos achados, corrigir ou recomendar melhorias quando houver falhas e comunicar as medidas."],
+["Principais desafios","Quais dificuldades podem impedir a execução?","Aponte obstáculos reais, como falta de registros, comunicação, tempo, recursos ou alinhamento. Relacione-os ao tema."],
+["Como superar esses desafios","Proponha formas viáveis de enfrentar os obstáculos.","Indique medidas concretas, responsáveis ou recursos necessários. A proposta deve responder aos desafios do campo anterior."],
+["Como e quando executar","Organize a sequência e o momento das ações.","Apresente uma ordem lógica: o que fazer primeiro, depois e como acompanhar. Inclua prazos ou periodicidade quando possível."]
+];
+const state={page:"home",answers:{},completed:{},completedThemes:[],quiz:{},quiz2:{},quiz2Themes:[],selectedThemes:[]};
+const KEY="ouvedu_meg_oset_v1";
+try{const saved=JSON.parse(localStorage.getItem(KEY)||"{}");Object.assign(state,saved);state.page="home";}catch(e){}
+// Fonte única da contagem: índices 0–11 em completedThemes. Migra registros legados.
+function migrateCompletedThemes(){
+ const set=new Set(Array.isArray(state.completedThemes)?state.completedThemes.filter(n=>Number.isInteger(n)&&n>=0&&n<12):[]);
+ const c=state.completed||{};
+ const hasZero=["theme_0","theme0","theme-0"].some(k=>c[k]===true);
+ const hasTwelve=["theme_12","theme12","theme-12"].some(k=>c[k]===true);
+ for(let i=0;i<12;i++){
+  const zero=["theme_"+i,"theme"+i,"theme-"+i].some(k=>c[k]===true);
+  const one=["theme_"+(i+1),"theme"+(i+1),"theme-"+(i+1)].some(k=>c[k]===true);
+  if(zero)set.add(i); else if(!hasZero&&(hasTwelve||i===0)&&one)set.add(i);
+ }
+ state.completedThemes=[...set].sort((a,b)=>a-b);
+}
+migrateCompletedThemes();
+function isThemeCompleted(i){return state.completedThemes.includes(i);}
+function syncSelectedThemes(){state.selectedThemes=state.completedThemes.slice(0,3);}
+syncSelectedThemes();
+const view=document.getElementById("view"),nav=document.getElementById("nav");
+const pages=[["home","Apresentação"],["c1","1 · Nossa Escola"],["quiz","Avaliação 1"],["themes","2 · Temas da Ouvidoria"],["quiz2","Avaliação 2"],["c3","3 · Chão da Escola"],["closing","Para fechar"]];
+function save(){localStorage.setItem(KEY,JSON.stringify({answers:state.answers,completed:state.completed,completedThemes:state.completedThemes,quiz:state.quiz,quiz2:state.quiz2,quiz2Themes:state.quiz2Themes,quiz2Order:state.quiz2Order||{},selectedThemes:state.selectedThemes||[]}));updateProgress();}
+function themeCompletedCount(){return state.completedThemes.length;}
+function updateProgress(){let n=Object.keys(state.completed).filter(k=>state.completed[k]===true).length;document.getElementById("progress").style.width=Math.min(100,n/16*100)+"%";document.getElementById("progressText").textContent=n+" atividades/etapas concluídas • salvamento automático";}
+function go(p){if((p==="c3"||p==="closing")&&!state.completed.quiz2){alert("Para avançar, conclua e valide três temas da etapa 2 e seja aprovado(a) na avaliação.");return;}state.page=p;render();}
+function navRender(){nav.innerHTML=pages.map(([id,label])=>`<button class="navbtn ${state.page===id?'active':''}" onclick="go('${id}')">${label}<span class="done">${state.completed[id]?'✓':''}</span></button>`).join("");}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function field(key,item){let val=state.answers[key]||"";return `<div class="field" id="wrap-${key}"><div class="fieldhead"><label for="${key}">${item[0]}</label><button class="help" type="button" onclick="toggleHelp('${key}') " aria-label="Ajuda sobre ${item[0]}">?</button></div><div class="helpbox" id="help-${key}">${item[1]} ${item[2]}</div><textarea id="${key}" oninput="put('${key}',this.value);clearFieldError('${key}')" placeholder="Escreva sua resposta com clareza e objetividade...">${esc(val)}</textarea><div class="feedback field-error" id="field-error-${key}" role="alert" aria-live="polite"></div></div>`;}
+function put(k,v){state.answers[k]=v;save();}
+function toggleHelp(k){document.getElementById("help-"+k).classList.toggle("open");}
+function feedback(id,msg,good=false){let el=document.getElementById(id);el.className="feedback show "+(good?"good":"bad");el.textContent=msg;}
+function clearFieldError(key){const el=document.getElementById("field-error-"+key);if(el){el.className="feedback field-error";el.textContent="";}const input=document.getElementById(key);if(input)input.style.borderColor="";}
+function explainCorrection(key,why){
+ const m=key.match(/^t(\d+)_(\d+)$/);if(!m)return why;
+ const i=Number(m[1]),j=Number(m[2]);
+ const prompts=[
+  "Volte à situação-problema exibida no início desta atividade. Escreva qual fato está acontecendo, qual dificuldade aparece e quem é afetado. Não apresente somente uma solução.",
+  "Descreva a mudança que deve acontecer quando o problema for resolvido. Indique o resultado concreto esperado para as pessoas envolvidas e para o funcionamento da escola.",
+  "Indique quem deve atuar neste procedimento. Nomeie os setores, funções ou responsáveis envolvidos e explique a responsabilidade de cada um, conforme o material de referência.",
+  "Explique as providências específicas do procedimento: o que precisa ser registrado, conferido, encaminhado, comunicado ou acompanhado. Relacione as ações à situação apresentada.",
+  "Aponte dificuldades reais que podem impedir a solução deste caso, como comunicação, documentação, definição de responsabilidades, prazos ou acompanhamento. Explique como elas aparecem nesta situação.",
+  "Mostre medidas práticas para superar os desafios que você apontou. Cada medida deve responder a um desafio e ser possível de executar na rotina escolar.",
+  "Organize a execução em uma sequência: o que fazer primeiro, quem fará, quando será feito e como o andamento será acompanhado. Evite respostas vagas como ‘resolver imediatamente’ sem explicar o procedimento."
+ ];
+ return prompts[j]||why;
+}
+// Rubrica contextual local: critérios derivados dos procedimentos descritos no manual MEG OSET.
+// Cada campo exige conceitos ligados ao tema e à pergunta; não exige frases literais.
+const THEME_RUBRICS = [
+ [ ['pedido|solicitacao','auxiliar|profissional de apoio|apoio em sala','sem retorno|andamento|tramita|resposta'], ['formaliz|sigadoc|document|instrucao','documentos medicos|laudo|medico','documentos pedagogicos|didatico pedagogico','setor correto|dre|tramitacao|monitoramento'], ['coordenacao|secretaria'], ['sigadoc|formaliz|document','laudo|medico','pedagog|documentos','tramita|dre|monitor','resumo|achado','corrigir|regulariz|recomend|comunicar'], ['document|laudo|sigadoc|tramitacao|dre|monitor|retorno|prazo','equipe|responsavel|coordenacao|secretaria|familia'], ['acompan|controle|fluxo|checklist|responsavel|prazo|orient|registro'], ['primeiro|inicial|formaliz|confer|depois|em seguida|posteriormente|prazo|periodic|acompan|monitor'] ],
+ [ ['reunioes|reuniao|encontro|pais|familia','atras|prazo|data|horario','divulg|aviso|comunic'], ['aviso previo|antecedencia|comunic|divulg|informativo','horario|data|prazo|pontual|estabelecido','particip|interessados|familias'], ['direcao|gestao','coordenacao'], ['informativo|aviso|comunic|divulg','ata|registro|presenca|particip','horario|data|prazo','resumo|achado|recomend|medida'], ['agenda|calendario|aviso|divulg|particip|ata|horario|prazo','familia|responsavel|canal|comunic'], ['calendario|antecedencia|canal|lembrete|responsavel|ata|planejamento'], ['calendario|planej|antecedencia|primeiro|depois|data|prazo|periodic|ata|acompan'] ],
+ [ ['infrequencia|infrequente|faltas|ausencias|evasao','infrator|ocorrencia|indisciplina','pais|familia|responsaveis','ficai|busca ativa'], ['busca ativa|localiz|frequencia|retorno|permanencia','comunic|avis|familia|pais','ficai|registro|aprendizagem'], ['direcao|gestao'], ['busca ativa|contato|comunic|avis|familia','ficai|ficha','ocorrencia|registro','recuperacao|aprendizagem','resumo|achado|recomend|procedimento'], ['frequencia|ausencia|familia|ficai|busca ativa|ocorrencia|registro|aprendizagem','contato|localiz|acompanh'], ['busca ativa|contato|protocolo|ficai|registro|responsavel|acompan|comunic'], ['identific|frequencia|primeiro|contato|depois|registro|ficai|comunic|acompan|periodic'] ],
+ [ ['atendimento|atender|solicitacao|pais|familia','demora|demorado|prazo|espera','urbanidade|cordial|empatia|respeito'], ['cordial|respeitos|empatic|eficien|agil|prazo|qualidade','atendimento|acolhimento'], ['direcao|gestao','coordenacao','secretaria'], ['insatisfacao|reclamacao|registro','prazo|tempo|demora|solicitacao','controle|caderno|protocolo','orientacao|urbanidade|empatia|cordial','resumo|achado|medida'], ['fila|demora|prazo|registro|solicitacao|comunicacao|urbanidade|empatia|equipe','controle|caderno'], ['protocolo|caderno|registro|prazo|orientacao|formacao|canal|responsavel'], ['registr|primeiro|receb|depois|prazo|controle|retorno|orient|periodic|acompan'] ],
+ [ ['conflito|conflituoso|embate|desentendimento','colega|equipe|servidor|trabalho','respeito|relacionamento|convivencia'], ['respeito|respeitos|mutuo|convivencia|relacionamento|cooperacao','equipe|profissional|individualidade'], ['direcao|gestao','coordenacao','secretaria'], ['insatisfacao|registro|ocorrencia|embate','ata|reuniao|alinhamento','reuniao individual|conversa|dialogo','psicossocial|formacao|preventiva','resumo|achado|medida'], ['conflito|embate|equipe|dialogo|individualidade|ata|gestao|psicossocial','registro|reuniao'], ['dialogo|mediacao|reuniao|alinhamento|formacao|psicossocial|registro|acompanh'], ['registro|primeiro|escuta|depois|reuniao|alinhamento|formacao|periodic|acompan'] ],
+ [ ['prestacao de contas|prestar contas|contas','pais|familia|comunidade escolar','ausencia|falta|transparencia'], ['transparencia|prestacao de contas|contas|periodic|ampla','comunicacao|aviso previo|comunidade|interessados'], ['direcao|gestao'], ['informativo|comunic|aviso|reuniao','ata|registro|participacao','resumo|achado|recomend|medida'], ['contas|transparencia|documentos|registros|reuniao|comunicacao|participacao|comunidade','periodic|prazo|organizacao'], ['calendario|reuniao|publicacao|documentacao|transparencia|canal|responsavel|periodic'], ['organizar|planej|primeiro|depois|reuniao|comunic|periodic|prestacao|acompan'] ],
+ [ ['qualidade|execucao|realizacao','aulas|aula|ensino|atividade didatico pedagogica','reclamacao|pais|familia'], ['aulas|aula|atividade|ensino','orientacao|material|orgao central|cronograma|livro didatico','qualidade|adequada|conformidade'], ['coordenacao|coord pedag'], ['atividade|pratica|didatico pedagogica','cronograma|livro didatico|material','material paralelo|conformidade','registro|formulario|canal','resumo|achado|recomend|medida'], ['planejamento|cronograma|livro|material|pratica|atividade|orientacao|formacao|registro','professor|docente|coordenacao'], ['orientacao|formacao|acompanhamento|planejamento|cronograma|canal|formulario|registro'], ['observar|verificar|primeiro|depois|planej|cronograma|acompan|periodic|registro|devolutiva'] ],
+ [ ['insumo|insumos|material|recurso|equipamento','falta|ausencia|insuficiencia','profissional|setor|trabalho'], ['insumos|recursos|materiais|adequados|disponiveis','armazen|distribu|gestao|controle'], ['direcao|gestao','coordenacao','secretaria'], ['insatisfacao|registro|relato','estoque|entrada|saida|controle','disponibilidade|verificar|insumo','distribuicao|gestao|canal|formulario','resumo|achado|medida'], ['estoque|insumo|material|recurso|compra|distribuicao|controle|registro','setor|profissional'], ['estoque|planilha|controle|requisicao|distribuicao|responsavel|canal|formulario'], ['levantamento|primeiro|inventario|registro|depois|distribu|controle|periodic|acompan'] ],
+ [ ['material didatico|livro|uniforme|merenda|alimentacao','falta|ausencia|entrega|recebimento','estudante|aluno'], ['material|uniforme|merenda|cardapio|alimento','entrega|recebimento|disponibilidade','dre|comunicacao|registro'], ['direcao|gestao','secretaria'], ['cardapio|merenda|alimentacao','material|uniforme|falta|entrega','registro|comunicacao|dre','insatisfacao|reclamacao|medida|resumo'], ['merenda|cardapio|uniforme|material|aluno|estudante|dre|entrega|registro','fornecimento|comunicacao'], ['registro|formulario|canal|dre|comunicacao|estoque|planejamento|responsavel'], ['conferir|primeiro|registro|depois|comunicar|dre|acompanhar|cardapio|entrega|periodic'] ],
+ [ ['atraso|fora do horario|pontualidade|entrada','uniforme|vestimenta','impedid|barrad|entrada|acesso'], ['acolh|receb|acesso|permanencia','atividade|acao pedagogica|aula','estudante|aluno'], ['direcao|gestao','coordenacao'], ['registro|ocorrencia|atraso|uniforme','orientacao|procedimento|regra','pais|familia|contato|comunic','acolhimento|encaminhamento|atividade pedagogica','resumo|achado|medida'], ['atraso|uniforme|entrada|acolhimento|familia|registro|procedimento|orientacao','atividade|aula'], ['protocolo|orientacao|contato|familia|registro|acolhimento|encaminhamento|formulario'], ['acolher|primeiro|registr|depois|contato|familia|encaminhar|atividade|acompan'] ],
+ [ ['infraestrutura|equipamento|ambiente|escola','ar condicionado|climatizacao|bebedouro','banheiro|limpeza|dedetizacao|praga|manutencao'], ['funcionamento|funcionar|manutencao|limpeza|dedetizacao','cronograma|rotina|regularizacao|prazo'], ['direcao|gestao'], ['insatisfacao|registro|reclamacao','cronograma|manutencao|limpeza|dedetizacao','funcionamento|equipamento|ambiente','prazo|previsao|regularizacao','resumo|achado|medida'], ['manutencao|limpeza|dedetizacao|equipamento|ar condicionado|bebedouro|banheiro|cronograma','equipe|recurso|prazo'], ['cronograma|manutencao preventiva|equipe|responsavel|planejamento|registro|canal|formulario'], ['vistoria|primeiro|identificar|depois|manutencao|limpeza|dedetizacao|cronograma|prazo|acompan'] ],
+ [ ['salario|pagamento|remuneracao','contrato|vinculo|vida funcional','afastamento|licenca|servidor'], ['vida funcional|contrato|afastamento|salario|pagamento','duvidas|orientacao|esclarecimento|regularizacao','eficiencia|gestao'], ['direcao|gestao','secretaria'], ['insatisfacao|relato|registro','controle|contrato|afastamento|solicitacao','orientacao|duvida|canal|dialogo','comunicacao|comprovacao|secretaria','resumo|achado|medida'], ['salario|pagamento|contrato|afastamento|servidor|registro|documento|comunicacao','secretaria|vida funcional'], ['controle|planilha|canal|dialogo|orientacao|responsavel|documentacao|acompanhamento'], ['consultar|primeiro|registro|depois|secretaria|comunicar|acompanhar|prazo|retorno|periodic'] ]
+];
+function normText(v){return (v||"").toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
+function hasConcept(text, alternatives){return alternatives.split("|").some(term=>{const t=normText(term);return t.length>2&&text.includes(t);});}
+function validateThemeField(themeIndex,fieldIndex,value){
+ const raw=(value||"").trim(), text=normText(raw);
+ if(text.length<35||text.split(/\s+/).length<6)return {ok:false,why:"Desenvolva um pouco mais: explique a ideia com pelo menos uma frase completa e detalhes relacionados ao tema."};
+ if(/^(teste|xxxx+|asdf|nao sei|nada|ok|sim|nao)[.! ]*$/i.test(text))return {ok:false,why:"A resposta está genérica ou não apresenta análise do tema."};
+ const groups=THEME_RUBRICS[themeIndex][fieldIndex];
+ const hits=groups.filter(g=>hasConcept(text,g)).length;
+ // Os campos de planejamento (5 a 7) aceitam formulações próprias coerentes;
+ // não exigimos duas palavras-chave quando uma ideia específica já demonstra relação com o tema.
+ const min=fieldIndex>=4||fieldIndex===2?1:2;
+ if(hits<min){
+   const hint=fieldIndex===0?"Retome o problema concreto descrito no enunciado.":fieldIndex===1?"Explique o resultado esperado para esta situação específica.":fieldIndex===2?"Identifique os setores ou funções responsáveis indicados no manual.":fieldIndex===3?"Inclua providências e verificações próprias deste procedimento.":fieldIndex===4?"Relacione os desafios à situação deste tema, não apenas a dificuldades genéricas.":fieldIndex===5?"Mostre como as medidas propostas enfrentam os desafios mencionados.":"Organize uma sequência de ações e indique quando ou com que frequência serão realizadas.";
+   return {ok:false,why:hint};
+ }
+ return {ok:true};
+}
+function validateOpenField(key,value){
+ const parts=key.split("_");
+ if(parts[0]==="theme")return {ok:true};
+ // Campos de outras etapas continuam com verificação de conteúdo mínimo até receberem rubricas próprias.
+ const t=normText(value);return t.length>=35&&t.split(/\s+/).length>=6?{ok:true}:{ok:false,why:"Desenvolva uma resposta mais completa, com uma situação ou exemplo concreto."};
+}
+function complete(key,requiredKeys,fb){
+ // A qualidade e a coerência do texto são responsabilidade do participante.
+ // O aplicativo verifica somente o preenchimento dos campos obrigatórios.
+ requiredKeys.forEach(clearFieldError);
+ const empty=[];
+ for(const k of requiredKeys){
+   const value=(state.answers[k]||"").trim();
+   if(!value) empty.push(k);
+ }
+ if(empty.length){
+   empty.forEach(k=>{
+     const box=document.getElementById("field-error-"+k);
+     if(box){box.className="feedback field-error show bad";box.textContent="Este campo é obrigatório. Preencha sua resposta para concluir a atividade.";}
+     const input=document.getElementById(k);if(input)input.style.borderColor="#d9534f";
+   });
+   feedback(fb,`Ainda faltam ${empty.length} campo(s) obrigatório(s). Preencha os campos indicados e clique novamente em “Validar e salvar”.`);
+   const first=document.getElementById(empty[0]);if(first){first.focus();first.scrollIntoView({behavior:"smooth",block:"center"});}
+   return false;
+ }
+ state.completed[key]=true;
+ const themeMatch=key.match(/^theme_(\d+)$/);
+ if(themeMatch){
+  const idx=Number(themeMatch[1]);
+  if(Number.isInteger(idx)&&idx>=0&&idx<12&&!state.completedThemes.includes(idx)){
+   state.completedThemes.push(idx);
+   state.completedThemes.sort((a,b)=>a-b);
+  }
+  syncSelectedThemes();
+ }
+ save();
+ feedback(fb,themeMatch?"Atividade preenchida e salva! O tema foi marcado automaticamente como concluído e, entre os três primeiros, será incluído na avaliação. A qualidade das respostas é responsabilidade do participante.":"Atividade preenchida e salva! Lembre-se: a qualidade do documento final dependerá da qualidade das respostas fornecidas.",true);
+ return true;
+}
+
+function startQuiz2(){
+ const selected=(state.selectedThemes||[]).filter(i=>Number.isInteger(i)&&isThemeCompleted(i));
+ if(selected.length!==3||!selected.every(i=>isThemeCompleted(i))){alert("Valide três atividades completas usando o botão ‘Validar e salvar tema’. A seleção será automática.");return;}
+ state.quiz2Themes=selected.slice();state.quiz2={};state.quiz2Order={};save();go("quiz2");
+}
+function render(){
+ navRender();updateProgress();
+ if(state.page==="home"){view.innerHTML=`<div class="cover"><span class="pill">MÓDULO DE FORMAÇÃO</span><h2>Conectando Escola e Ouvidoria</h2><p>Uma jornada de escuta, análise e planejamento para compreender a realidade escolar, conhecer temas recorrentes da Ouvidoria e construir propostas de melhoria.</p></div><p class="lead">Bem-vindo(a)! Neste percurso, você vai refletir sobre a escola que deseja construir, estudar situações recorrentes e propor ações aplicáveis à sua unidade.</p><div class="cards"><div class="tile"><strong>1. Nossa Escola</strong><p>Sete perguntas para compreender a realidade, os obstáculos, suas causas e possibilidades de atuação.</p></div><div class="tile"><strong>2. Temas da Ouvidoria</strong><p>Doze situações recorrentes, com processo, responsáveis, ações e planejamento.</p></div><div class="tile"><strong>3. Chão da Escola</strong><p>Identificação de problemas próprios da unidade e desenvolvimento de pelo menos duas propostas.</p></div><div class="tile"><strong>Aprendizagem local</strong><p>Respostas e progresso salvos automaticamente neste computador, sem envio externo.</p></div></div><div class="tile" style="margin:18px 0;border-color:#b9d8ed;background:#f4faff"><strong>📘 Material de referência — Manual MEG OSET</strong><p style="margin-bottom:12px">Consulte o documento oficial durante as atividades. Você pode abrir o PDF para leitura ou baixá-lo para consultar mesmo fora do aplicativo.</p><div class="actions" style="margin-top:10px;padding-top:12px"><a class="primary" style="display:inline-block;text-decoration:none;border-radius:10px;padding:12px 17px" href="./materiais/MEG-OSET.pdf" target="_blank" rel="noopener">Abrir PDF para leitura ↗</a><a class="ghost" style="display:inline-block;text-decoration:none;border-radius:10px;padding:12px 17px" href="./materiais/MEG-OSET.pdf" download="MEG-OSET.pdf">Baixar material ↓</a></div></div><div class="notice">Nas atividades dos 12 temas, a validação local compara conceitos da resposta com critérios específicos de cada tema e campo, derivados do manual MEG OSET. Não exige cópia literal. É uma rubrica contextual por regras, não um modelo de IA generativa; continue testando respostas corretas, genéricas e fora do tema.</div><div class="actions"><button class="primary" onclick="go('c1')">Começar formação →</button><button class="ghost" onclick="resetCourse()">Refazer curso</button></div>`;return;}
+ if(state.page==="c1"){view.innerHTML=`<span class="eyebrow">ATIVIDADE 1</span><h2>Nossa Escola</h2><p class="lead">Vamos conhecer melhor a realidade da unidade e pensar na escola que desejamos construir. Responda às sete questões com base no cotidiano escolar.</p><div class="notice"><strong>Responsabilidade pela qualidade das respostas:</strong> o aplicativo verifica apenas se os campos obrigatórios foram preenchidos; não julga o conteúdo. Escreva respostas claras, completas e pertinentes. A qualidade do PDF final dependerá diretamente da qualidade das respostas que você fornecer.</div>${F1.map((x,i)=>field("c1_"+i,x)).join("")}<div id="fb-c1" class="feedback"></div><div class="actions"><button class="primary" onclick="complete('c1',${JSON.stringify(F1.map((_,i)=>"c1_"+i))},'fb-c1')">Validar e concluir etapa</button><button class="ghost" onclick="go('quiz')">Ir para avaliação →</button></div>`;return;}
+ if(state.page==="quiz"){let qs=[["Qual é o foco do primeiro exercício Nossa Escola?",["Identificar apenas responsáveis por reclamações","Refletir sobre a escola desejada, problemas, causas e formas de atuação","Preencher uma prestação de contas"],1],["Na análise das causas, o material propõe aprofundar a reflexão com quantos porquês?",["Três","Cinco obrigatoriamente","Dez"],0],["Qual é a finalidade de registrar ações no último campo?",["Repetir os problemas","Indicar como atuar sobre os problemas e suas causas","Listar somente nomes"],1]];view.innerHTML=`<span class="eyebrow">AVALIAÇÃO 1</span><h2>Verifique sua compreensão</h2><p class="lead">Responda às questões para seguir. É possível tentar novamente.</p>${qs.map((q,i)=>`<div class="field"><label>${i+1}. ${q[0]}</label>${q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}" ${state.quiz["q"+i]==j?"checked":""} onchange="state.quiz['q${i}']=${j};save()"> ${o}</label>`).join("")}</div>`).join("")}<div id="fb-quiz" class="feedback"></div><div class="actions"><button class="primary" onclick="checkQuiz()">Corrigir avaliação</button><button class="ghost" onclick="go('themes')">Temas da Ouvidoria →</button></div>`;return;}
+ if(state.page==="themes"){syncSelectedThemes();const selected=state.selectedThemes||[];view.innerHTML=`<span class="eyebrow">ATIVIDADE 2</span><h2>Temas recorrentes da Ouvidoria</h2><p class="lead">Preencha os sete campos de uma atividade e clique em “Validar e salvar tema”. Se todos estiverem preenchidos, o tema será concluído e selecionado automaticamente. O aplicativo não julga a qualidade dos textos. Não há seleção manual.</p><div class="notice">Você precisa preencher e salvar três dos doze temas. Os três primeiros temas completos serão selecionados automaticamente. Os demais podem ser estudados, mas não são obrigatórios para avançar. A qualidade das respostas ficará sob responsabilidade do participante e será refletida no PDF final.</div><div class="cards">${THEMES.map((t,i)=>`<div class="tile"><strong>Tema ${i+1}</strong><p>${t}</p><small>${isThemeCompleted(i)?(selected.includes(i)?"✓ Validado e selecionado automaticamente":"✓ Atividade concluída") : "Atividade ainda não concluída"}</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px"><button class="ghost" onclick="go('theme_${i}')">${isThemeCompleted(i)?"Revisar atividade":"Fazer atividade"}</button></div></div>`).join("")}</div><div class="actions"><button class="primary" onclick="startQuiz2()" ${selected.length===3&&selected.every(i=>isThemeCompleted(i))?"":"disabled"}>Ir para avaliação da etapa 2 →</button></div><p class="meta">${themeCompletedCount()} de 12 atividades concluídas • ${selected.length} de 3 temas selecionados automaticamente.</p>`;return;}
+ if(state.page.startsWith("theme_")){let i=Number(state.page.split("_")[1]);let keys=F2.map((_,j)=>`t${i}_${j}`);view.innerHTML=`<span class="eyebrow">TEMA ${i+1} DE 12</span><h2>${THEMES[i]}</h2><p class="lead">Analise a situação-problema apresentada abaixo, identifique o resultado desejado, os responsáveis e as ações. Depois, planeje os desafios e a execução.</p><div class="notice"><strong>Responsabilidade pela qualidade das respostas:</strong> o aplicativo verifica apenas se os sete campos foram preenchidos; não avalia se o texto está correto ou coerente. Essa avaliação fica a seu critério. Escreva respostas claras, completas e específicas. A qualidade do PDF final dependerá diretamente da qualidade das respostas que você fornecer.</div><div class="scenario"><strong>SITUAÇÃO-PROBLEMA DO TEMA</strong><p>${SCENARIOS[i]}</p></div><div class="notice"><strong>Como realizar esta atividade:</strong> os campos 1 a 4 devem analisar esta situação-problema, seguindo o material MEG OSET. Não é necessário inventar outro caso nem supor informações que não foram apresentadas. Se essa situação não ocorrer na sua escola, trate-a como estudo de caso. Nos campos 5 a 7, reflita sobre os desafios e como esse processo poderia ser aplicado à realidade da sua unidade. <a href="./materiais/MEG-OSET.pdf" target="_blank" rel="noopener">Abrir o PDF de referência</a>.</div>${F2.map((x,j)=>field(keys[j],j===0?["Problema","Explique, com suas palavras, qual é o problema central da situação-problema apresentada acima.","Descreva o que está acontecendo e qual falha ou dificuldade precisa ser enfrentada. Não apresente a solução neste campo."]:x)).join("")}<div id="fb-theme" class="feedback"></div><div class="actions"><button class="primary" onclick="complete('theme_${i}',${JSON.stringify(keys)},'fb-theme')">Validar e salvar tema</button><button class="ghost" onclick="go('themes')">← Voltar aos temas</button>${i<11?`<button class="secondary" onclick="go('theme_${i+1}')">Próximo tema →</button>`:""}</div>`;return;}
+ if(state.page==="quiz2"){
+  if(!Array.isArray(state.quiz2Themes)||state.quiz2Themes.length!==3||!state.quiz2Themes.every(i=>isThemeCompleted(i)&&(state.selectedThemes||[]).includes(i))){view.innerHTML=`<h2>Avaliação da etapa 2</h2><p class="lead">Conclua e selecione três temas para liberar a avaliação.</p><button class="primary" onclick="go('themes')">Voltar aos temas</button>`;return;}
+  view.innerHTML=`<span class="eyebrow">AVALIAÇÃO 2</span><h2>Avaliação — Temas da Ouvidoria</h2><p class="lead">A avaliação apresenta três dos doze temas estudados. Em cada questão, identifique a situação-problema correspondente ao tema indicado. É necessário acertar as três para concluir esta etapa; você pode tentar novamente.</p>${state.quiz2Themes.map((themeIdx,q)=>{let opts=[themeIdx];let pool=THEMES.map((_,i)=>i).filter(i=>i!==themeIdx);for(let j=pool.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[pool[j],pool[k]]=[pool[k],pool[j]];}opts.push(...pool.slice(0,2));if(!state.quiz2Order)state.quiz2Order={};if(!Array.isArray(state.quiz2Order[q]))state.quiz2Order[q]=opts.slice().sort(()=>Math.random()-.5);let order=state.quiz2Order[q];return `<div class="field"><label>${q+1}. Qual situação-problema foi estudada no tema “${THEMES[themeIdx]}”?</label>${order.map(idx=>`<label class="option"><input type="radio" name="q2_${q}" value="${idx}" ${Number(state.quiz2[q])===idx?"checked":""} onchange="state.quiz2['${q}']=Number(this.value);save()"> ${SCENARIOS[idx]}</label>`).join("")}</div>`;}).join("")}<div id="fb-quiz2" class="feedback"></div><div class="actions"><button class="primary" onclick="checkQuiz2()">Validar avaliação</button><button class="ghost" onclick="go('themes')">← Voltar aos temas</button></div>`;save();return;
+ }
+ if(state.page==="c3"&&!state.completed.quiz2){state.page="themes";render();return;}
+ if(state.page==="c3"){view.innerHTML=`<span class="eyebrow">ATIVIDADE 3</span><h2>Chão da Escola</h2><p class="lead">Agora é a hora de registrar situações da unidade que ainda não chegaram ao conhecimento da Ouvidoria e que impactam estudantes, famílias ou servidores.</p><div class="notice"><strong>Responsabilidade pela qualidade das respostas:</strong> o aplicativo verifica apenas o preenchimento dos campos obrigatórios. A pertinência, a clareza e a qualidade das informações são responsabilidade do participante. O PDF final refletirá a qualidade do que for registrado.</div><div class="field"><div class="fieldhead"><label>Lista de problemas da escola</label><button class="help" onclick="toggleHelp('c3_list')">?</button></div><div class="helpbox" id="help-c3_list">Liste os problemas que geram reclamações, conflitos ou dificuldades no cotidiano. A quantidade é livre; não é necessário preencher dez itens. Seja específico e descreva situações reais.</div><textarea id="c3_list" oninput="put('c3_list',this.value)" placeholder="Registre os problemas identificados...">${esc(state.answers.c3_list||"")}</textarea></div>${[1,2].map(n=>`<h3 style="color:var(--navy);margin:24px 0 8px">Problema prioritário ${n}</h3>${field("c3_p"+n,[`Qual é o problema ${n}?`,"Descreva a situação escolhida.","Explique o que acontece, quem é impactado e em que contexto. Não use apenas rótulos genéricos."])}${field("c3_s"+n,[`Qual solução propõe para o problema ${n}?`,"Detalhe uma proposta de solução.","Apresente ações concretas, possíveis e relacionadas diretamente ao problema. Indique como começar e como acompanhar."])}`).join("")}<div id="fb-c3" class="feedback"></div><div class="actions"><button class="primary" onclick="complete('c3',['c3_p1','c3_s1','c3_p2','c3_s2'],'fb-c3')">Validar duas propostas</button><button class="ghost" onclick="go('closing')">Para fechar →</button></div>`;return;}
+ if(state.page==="closing"){view.innerHTML=`<span class="eyebrow">ENCERRAMENTO</span><h2>Para fechar</h2><p class="lead">Retome a reflexão inicial e valide ou reescreva a escola que deseja construir.</p><div class="notice"><strong>Responsabilidade pela qualidade das respostas:</strong> o aplicativo não avalia o conteúdo dos textos. Revise suas informações com cuidado: a qualidade do PDF final dependerá da qualidade das respostas fornecidas.</div>${F1.slice(0,3).map((x,i)=>field("final_"+i,x)).join("")}<div id="fb-final" class="feedback"></div><div class="actions"><button class="primary" onclick="complete('closing',['final_0','final_1','final_2'],'fb-final')">Concluir reflexão final</button><button class="secondary" type="button" onclick="generateCoursePDF()">Imprimir / salvar em PDF</button><button class="ghost" onclick="resetCourse()">Refazer curso</button></div><div class="notice">Antes de refazer o curso, salve ou imprima seu registro em PDF. A opção “Refazer curso” apaga as respostas e o progresso armazenados neste dispositivo.</div>`;return;}
+}
+
+function reportValue(key){const v=state.answers[key];return v&&String(v).trim()?esc(v).replace(/\n/g,"<br>"):"<span class=\"blank\">Não preenchido</span>";}
+function reportField(title,key){return `<div class="report-field"><h4>${esc(title)}</h4><p>${reportValue(key)}</p></div>`;}
+function reportSection(title,subtitle,content){return `<section class="report-section"><h2>${esc(title)}</h2>${subtitle?`<p class="report-subtitle">${esc(subtitle)}</p>`:""}${content}</section>`;}
+function generateCoursePDF(){
+ const q1=[
+  ["Qual é o foco do primeiro exercício Nossa Escola?",["Identificar apenas responsáveis por reclamações","Refletir sobre a escola desejada, problemas, causas e formas de atuação","Preencher uma prestação de contas"]],
+  ["Na análise das causas, o material propõe aprofundar a reflexão com quantos porquês?",["Três","Cinco obrigatoriamente","Dez"]],
+  ["Qual é a finalidade de registrar ações no último campo?",["Repetir os problemas","Indicar como atuar sobre os problemas e suas causas","Listar somente nomes"]]
+ ];
+ const q2=Array.isArray(state.quiz2Themes)?state.quiz2Themes:[];
+ const quiz1Content=q1.map((q,i)=>`<div class="report-field"><h4>${i+1}. ${esc(q[0])}</h4><p>${Number.isInteger(Number(state.quiz["q"+i]))?esc(q[1][Number(state.quiz["q"+i])]||"Resposta registrada"): "<span class='blank'>Não respondida</span>"}</p></div>`).join("");
+ const quiz2Content=[0,1,2].map(i=>{
+  const ti=q2[i]; const chosen=Number(state.quiz2[i]);
+  return `<div class="report-field"><h4>${i+1}. ${ti!==undefined?`Qual situação-problema foi estudada no tema “${esc(THEMES[ti])}”?`:"Questão "+(i+1)}</h4><p>${Number.isInteger(chosen)&&SCENARIOS[chosen]?esc(SCENARIOS[chosen]):"<span class='blank'>Não respondida</span>"}</p></div>`;
+ }).join("");
+ const c1=F1.map((f,i)=>reportField(f[0],"c1_"+i)).join("");
+ const themeSections=THEMES.map((theme,i)=>reportSection(`Tema ${i+1} — ${theme}`,SCENARIOS[i],F2.map((f,j)=>reportField(f[0],`t${i}_${j}`)).join("")));
+ const c3=`${reportField("Lista de problemas da escola","c3_list")}${[1,2].map(n=>`${reportField(`Problema prioritário ${n}`,"c3_p"+n)}${reportField(`Solução proposta para o problema ${n}`,"c3_s"+n)}`).join("")}`;
+ const closing=F1.slice(0,3).map((f,i)=>reportField(f[0],"final_"+i)).join("");
+ const status=`<p class="report-subtitle">Atividades da etapa 2 concluídas: ${themeCompletedCount()} de 12. Temas selecionados automaticamente: ${(state.selectedThemes||[]).map(i=>`Tema ${i+1}`).join(", ")||"Nenhum"}. Avaliação 1: ${state.completed.quiz?"Concluída":"Não concluída"}. Avaliação 2: ${state.completed.quiz2?"Aprovada":"Não aprovada ou não realizada"}.</p>`;
+ const report=`<article class="print-report"><header class="report-header"><h1>MEG OSET — Conectando Escola e Ouvidoria</h1><p>Registro completo das atividades e respostas do cursista</p><p class="report-date">Gerado em ${new Date().toLocaleDateString("pt-BR")}</p></header>
+ ${reportSection("1. Nossa Escola","Atividade 1 — respostas registradas",c1)}
+ ${reportSection("Avaliação 1","Respostas selecionadas",quiz1Content)}
+ ${reportSection("2. Temas da Ouvidoria","Registro dos doze temas. Atividades não realizadas aparecem em branco.",status+themeSections.join(""))}
+ ${reportSection("Avaliação 2","Respostas selecionadas",quiz2Content)}
+ ${reportSection("3. Chão da Escola","Problemas e propostas registrados",c3)}
+ ${reportSection("Para fechar","Reflexão final",closing)}
+ <footer class="report-footer">Documento gerado localmente pelo OuvEdu de Bolso. As respostas são reproduzidas conforme registradas pelo participante; campos sem resposta são identificados como não preenchidos.</footer></article>`;
+ let holder=document.getElementById("printReport");
+ if(!holder){holder=document.createElement("div");holder.id="printReport";document.body.appendChild(holder);}
+ holder.innerHTML=report;
+ window.print();
+}
+
+function checkQuiz(){const ans=[1,0,1];let ok=0;ans.forEach((a,i)=>{if(Number(state.quiz["q"+i])===a)ok++;});if(ok===3){state.completed.quiz=true;save();feedback("fb-quiz","Avaliação concluída! Você pode avançar.",true);}else{feedback("fb-quiz",`Você acertou ${ok} de 3. Revise as questões e tente novamente.`);}}
+function checkQuiz2(){let ok=0;state.quiz2Themes.forEach((themeIdx,q)=>{if(Number(state.quiz2[q])===themeIdx)ok++;});if(ok===3){state.completed.quiz2=true;save();feedback("fb-quiz2","Avaliação da etapa 2 concluída! Os três temas foram identificados corretamente.",true);}else{feedback("fb-quiz2",`Você acertou ${ok} de 3. Revise as situações dos temas e tente novamente. A etapa ainda não foi concluída.`);}}
+function resetCourse(){if(confirm("Deseja realmente refazer o curso? Todas as respostas e o progresso salvos neste dispositivo serão apagados. Recomendamos salvar seu PDF antes de continuar.")){state.answers={};state.completed={};state.completedThemes=[];state.quiz={};state.quiz2={};state.quiz2Themes=[];state.quiz2Order={};state.selectedThemes=[];save();go("home");}}
+render();
+</script>
+</body></html>
